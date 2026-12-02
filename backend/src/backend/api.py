@@ -12,6 +12,12 @@ app = FastAPI()
 logfire.configure()
 logfire.instrument_pydantic_ai()
 logfire.instrument_fastapi(app)
+logfire.instrument_httpx()
+
+
+@app.get("/test")
+async def test():
+    return {"cool_number": "42"}
 
 
 @app.post("/rag/query")
