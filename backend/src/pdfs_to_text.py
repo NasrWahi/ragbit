@@ -13,9 +13,11 @@ def extract_text_from_pdf(path) -> str:
 
     return all_text
 
+
 def export_txt(text, path):
     with open(path, "w") as f:
         f.write(text)
+
 
 if __name__ == "__main__":
     for pdf_path in DATA_PATH.glob("*.pdf"):
